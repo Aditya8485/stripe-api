@@ -1,0 +1,7 @@
+Enter.env
+*.env
+*.env.*
+__pycache__/
+*.pyc
+*.log
+stealer_logs.txt
