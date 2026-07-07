@@ -18,8 +18,14 @@ app = Flask(__name__)
 fake = Faker('en_US')
 
 # ===== CONFIG =====
-STRIPE_KEY = "pk_live_51LRxCKLhnMXMK9tmfEjBA6JJbmTDiuctk5X6lrZGBGcwfO5pZhmdlRbocwdRIKcaNdT6Pr6mefD3qxAOokMPZ0EA0050jzOTF3"
-BASE_URL = "https://cause.lundadonate.org/volteuropa/070d07ae192d4a31909e090e82b0d768"
+# === LOAD FROM ENVIRONMENT (NO FALLBACK!) ===
+STRIPE_KEY = os.getenv('STRIPE_KEY')
+BOT_TOKEN = os.getenv('BOT_TOKEN')
+
+# === CHECK IF CREDENTIALS EXIST ===
+if not STRIPE_KEY or not BOT_TOKEN:
+    print("❌ ERROR: Missing credentials! Check .env file")
+    exit(1)
 APPROVED_FILE = "approved_cards.txt"
 APPROVED_BATCH_SIZE = 100
 
